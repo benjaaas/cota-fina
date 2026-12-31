@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cota Fina · Impresión 3D en resina 16K · Cotizador y pedidos</title>
+  <meta name="description" content="Figuras personalizadas desde tus fotos, prototipos técnicos y maquetas impresas en resina 16K. Cotiza tu modelo 3D en línea y agenda tu pedido. Envíos a todo Chile.">
+  <link rel="icon" type="image/svg+xml" href="assets/CF_Color.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Cota Fina inicio">
+        <img src="assets/CF_Color.svg" alt="" width="34" height="39">
+        <span>Cota Fina</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#cotizador">Cotizador 3D</a>
+        <a href="#precios">Precios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#agendar" class="nav-cta">Agendar pedido</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Impresión 3D en resina 16K · Envíos a todo Chile</span>
+          <h1>De tus fotos o tu archivo 3D a una pieza en resina.</h1>
+          <p class="lead">
+            Creamos figuras personalizadas de mascotas y personas, prototipos de ingeniería y maquetas de arquitectura. Calcula tu presupuesto al instante y agenda tu pedido directo con el taller.
+          </p>
+          <div class="hero-actions">
+            <a href="#cotizador" class="btn btn-primary">Cotizar mi modelo 3D</a>
+            <a href="#trabajos" class="btn btn-ghost">Ver trabajos reales</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong>16K</strong>
+              <span>Resina de alto detalle</span>
+            </div>
+            <div>
+              <strong>Desde $18.000</strong>
+              <span>CLP · IVA incluido</span>
+            </div>
+            <div>
+              <strong>Todo Chile</strong>
+              <span>Envío cotizado por comuna</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-mosaic">
+            <figure class="mosaic-card mosaic-main">
+              <img src="assets/trabajos/01_Gatito.jpg" alt="Figura de gatito impresa en resina por Cota Fina">
+              <figcaption>Trabajo impreso en taller</figcaption>
+            </figure>
+            <figure class="mosaic-card">
+              <img src="assets/trabajos/04_Patito.jpg" alt="Figura de patito con audífonos impresa en resina">
+            </figure>
+            <figure class="mosaic-card">
+              <img src="assets/trabajos/06_Ajedrez.jpg" alt="Caballo de ajedrez impreso en resina de alta definición">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cotizador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cotizador interactivo · CLP con IVA</span>
+          <h2>Cotiza tu proyecto en segundos</h2>
+          <p>Elige si quieres una figura desde fotos, subir tu propio archivo 3D (.STL) o cotizar un diseño técnico o maqueta a medida.</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Tipo de cotización">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="figura">
+            <span class="tab-num">01</span>
+            <span>Figuras desde fotos</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="stl">
+            <span class="tab-num">02</span>
+            <span>Imprimir mi archivo 3D</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="proyecto">
+            <span class="tab-num">03</span>
+            <span>Diseño, maqueta o CAD</span>
+          </button>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <!-- MODO 1: FIGURAS DESDE FOTOS -->
+            <div class="mode-pane" data-pane="figura">
+              <div class="field-group">
+                <label class="field-label">¿Qué figura quieres crear?</label>
+                <div class="seg-grid two-col" id="fig-type-group">
+                  <button type="button" class="choice-card active" data-fig-type="mascota">
+                    <strong>Mascota</strong>
+                    <span>Modelado simple $6.000 incluido</span>
+                  </button>
+                  <button type="button" class="choice-card" data-fig-type="persona">
+                    <strong>Persona</strong>
+                    <span>Modelado simple $9.000 incluido</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Medida (lado más largo con base)</label>
+                <div class="seg-grid four-col" id="fig-size-group">
+                  <button type="button" class="choice-pill" data-fig-size="8">8 cm</button>
+                  <button type="button" class="choice-pill active recommended" data-fig-size="10">
+                    10 cm
+                    <small>Más pedida</small>
+                  </button>
+                  <button type="button" class="choice-pill" data-fig-size="12">12 cm</button>
+                  <button type="button" class="choice-pill" data-fig-size="15">15 cm</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Acabado</label>
+                <div class="seg-grid two-col" id="fig-finish-group">
+                  <button type="button" class="choice-card" data-fig-finish="sin_pintar">
+                    <strong>Un solo tono</strong>
+                    <span>Resina sin pintar, resaltando texturas</span>
+                  </button>
+                  <button type="button" class="choice-card active" data-fig-finish="pintada">
+                    <strong>Pintura y barniz</strong>
+                    <span>Colores acordados contigo + barniz protector</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-row two-col">
+                <div class="field-group">
+                  <label class="field-label" for="fig-qty">Cantidad de copias idénticas</label>
+                  <div class="qty-control">
+                    <button type="button" id="fig-qty-minus" aria-label="Disminuir cantidad">−</button>
+                    <input type="number" id="fig-qty" value="1" min="1" max="20" step="1">
+                    <button type="button" id="fig-qty-plus" aria-label="Aumentar cantidad">+</button>
+                  </div>
+                  <p class="field-hint">El modelado se cobra una sola vez por diseño; las copias idénticas descuentan el modelado.</p>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="fig-complexity">Complejidad estimada</label>
+                  <select id="fig-complexity">
+                    <option value="sencilla">Figura sencilla y base simple (tarifa base)</option>
+                    <option value="detalle">Accesorios, pose especial o pelaje complejo</option>
+                    <option value="realismo">Grupo o retrato de alto realismo (cotización aparte)</option>
+                  </select>
+                  <p class="field-hint">Revisamos tus fotos antes de confirmar el valor final.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODO 2: ARCHIVO 3D (.STL) -->
+            <div class="mode-pane" data-pane="stl" hidden>
+              <div class="stl-dropzone" id="stl-dropzone">
+                <input type="file" id="stl-file" accept=".stl,.STL" hidden>
+                <div class="drop-empty" id="stl-empty">
+                  <div class="drop-icon" aria-hidden="true">3D</div>
+                  <strong>Arrastra tu archivo .STL aquí o haz clic para subirlo</strong>
+                  <p>Medimos dimensiones y volumen directo en tu navegador. Tu archivo no se sube a servidores externos.</p>
+                  <div class="drop-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="stl-browse-btn">Elegir archivo .STL</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="stl-sample-btn">Probar con pieza de ejemplo</button>
+                  </div>
+                </div>
+
+                <div class="stl-preview-wrap" id="stl-loaded" hidden>
+                  <div class="stl-canvas-box">
+                    <canvas id="stl-canvas" width="440" height="280" aria-label="Vista previa 3D del modelo"></canvas>
+                    <span class="canvas-tip">Arrastra para rotar el modelo</span>
+                  </div>
+                  <div class="stl-metrics">
+                    <div class="stl-file-head">
+                      <strong id="stl-filename">Modelo.stl</strong>
+                      <button type="button" class="link-btn" id="stl-clear-btn">Cambiar archivo</button>
+                    </div>
+                    <div class="metric-grid">
+                      <div><span>Dimensiones</span><b id="stl-dims">—</b></div>
+                      <div><span>Volumen</span><b id="stl-vol">—</b></div>
+                      <div><span>Resina est.</span><b id="stl-grams-out">—</b></div>
+                      <div><span>Bandejas</span><b id="stl-plates-out">—</b></div>
+                    </div>
+                    <p class="stl-warning" id="stl-warning" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stl-controls">
+                <div class="field-row two-col" id="stl-scale-row" hidden>
+                  <div class="field-group">
+                    <label class="field-label" for="stl-scale">Escala del archivo (<span id="stl-scale-val">100</span>%)</label>
+                    <input type="range" id="stl-scale" min="40" max="250" value="100" step="5">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="stl-support-density">Soportes estimados</label>
+                    <select id="stl-support-density">
+                      <option value="1.18">Geometría limpia (pocos soportes)</option>
+                      <option value="1.25" selected>Estándar (figuras o piezas con voladizos)</option>
+                      <option value="1.38">Compleja (muchos detalles o cavidades)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="manual-box" id="stl-manual-box">
+                  <div class="manual-head">
+                    <span class="eyebrow">¿No tienes el .STL a mano ahora?</span>
+                    <small>Estima por tamaño aproximado</small>
+                  </div>
+                  <div class="field-row two-col">
+                    <div class="field-group">
+                      <label class="field-label" for="manual-size">Lado más largo aproximado (<span id="manual-size-val">8</span> cm)</label>
+                      <input type="range" id="manual-size" min="3" max="20" value="8" step="1">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="manual-volume">Volumen / masa de la pieza</label>
+                      <select id="manual-volume">
+                        <option value="ligera">Ligera / delgada (ej. maqueta o carcasa)</option>
+                        <option value="media" selected>Estándar (ej. figura o pieza mecánica)</option>
+                        <option value="maciza">Robusta / maciza (mayor consumo de resina)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-row two-col">
+                  <div class="field-group">
+                    <label class="field-label" for="stl-qty">Cantidad de unidades</label>
+                    <div class="qty-control">
+                      <button type="button" id="stl-qty-minus" aria-label="Disminuir cantidad">−</button>
+                      <input type="number" id="stl-qty" value="1" min="1" max="50" step="1">
+                      <button type="button" id="stl-qty-plus" aria-label="Aumentar cantidad">+</button>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="stl-finish">Terminación</label>
+                    <select id="stl-finish">
+                      <option value="sin_pintar">Resina sin pintar (lavada y curada)</option>
+                      <option value="pintada">Pintura a pedido + barniz protector</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODO 3: PROYECTO A MEDIDA / CAD / MAQUETA -->
+            <div class="mode-pane" data-pane="proyecto" hidden>
+              <div class="field-group">
+                <label class="field-label">Tipo de proyecto</label>
+                <div class="seg-grid three-col" id="proj-type-group">
+                  <button type="button" class="choice-card active" data-proj-type="cad">
+                    <strong>Prototipo / CAD</strong>
+                    <span>Piezas técnicas y encajes</span>
+                  </button>
+                  <button type="button" class="choice-card" data-proj-type="arquitectura">
+                    <strong>Maqueta</strong>
+                    <span>Arquitectura a escala</span>
+                  </button>
+                  <button type="button" class="choice-card" data-proj-type="solo_stl">
+                    <strong>Solo modelo 3D</strong>
+                    <span>Entrega digital (.STL)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-row two-col">
+                <div class="field-group">
+                  <label class="field-label" for="proj-complexity">Complejidad del diseño</label>
+                  <select id="proj-complexity">
+                    <option value="basico">Ajuste o modelado básico (1,5 – 2 h)</option>
+                    <option value="medio">Diseño a medida intermedio (3 – 4 h)</option>
+                    <option value="alto">Proyecto detallado o ensamblaje (5 – 6 h)</option>
+                  </select>
+                </div>
+                <div class="field-group" id="proj-qty-wrap">
+                  <label class="field-label" for="proj-qty">Unidades impresas</label>
+                  <div class="qty-control">
+                    <button type="button" id="proj-qty-minus" aria-label="Disminuir cantidad">−</button>
+                    <input type="number" id="proj-qty" value="1" min="1" max="30" step="1">
+                    <button type="button" id="proj-qty-plus" aria-label="Aumentar cantidad">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group" id="proj-size-wrap">
+                <label class="field-label" for="proj-size">Tamaño aproximado de la pieza impresa</label>
+                <select id="proj-size">
+                  <option value="pequena">Pequeña (hasta 6 cm)</option>
+                  <option value="mediana" selected>Mediana (7 a 12 cm)</option>
+                  <option value="grande">Grande (13 a 18 cm)</option>
+                </select>
+              </div>
+              <p class="field-hint">Incluye una ronda de revisión digital antes de fabricar o entregar el archivo final.</p>
+            </div>
+          </div>
+
+          <!-- RESUMEN STICKY -->
+          <aside class="summary-card" aria-live="polite">
+            <span class="summary-eyebrow">Estimación referencial · CLP</span>
+            <div class="summary-price" id="sum-total">$25.000</div>
+            <p class="summary-sub" id="sum-sub">IVA incluido · Envío aparte según comuna</p>
+
+            <div class="summary-rows" id="sum-breakdown"></div>
+
+            <p class="summary-note" id="sum-note">
+              Valor inicial por figura sencilla con base simple y una revisión antes de imprimir.
+            </p>
+
+            <div class="summary-actions">
+              <a href="#agendar" class="btn btn-peach btn-full" id="go-book-btn">Agendar este pedido</a>
+              <button type="button" class="btn btn-outline-light btn-full" id="quick-copy-btn">Copiar cotización</button>
+            </div>
+            <p class="status-msg" id="quick-copy-msg" role="status"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Lista referencial aprobada</span>
+          <h2>Figuras personalizadas desde tus fotos</h2>
+          <p>Valores iniciales en pesos chilenos con IVA incluido, base simple, modelado simple y una revisión digital. La medida corresponde al lado más largo con la base.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-card-top">
+              <div>
+                <span class="eyebrow">Modelado incluido · $6.000 por diseño</span>
+                <h3>Mascotas</h3>
+                <p class="price-highlight">10 cm pintada y barnizada · <strong>Desde $25.000</strong></p>
+              </div>
+              <img src="assets/catalogo/Color.png" alt="Referencia de figura personalizada de mascota pintada">
+            </div>
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>Medida</th>
+                  <th>Sin pintar</th>
+                  <th>Pintada + barniz</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>8 cm</td><td>$18.000</td><td>$23.000</td></tr>
+                <tr class="featured-row"><td>10 cm</td><td>$19.000</td><td>$25.000</td></tr>
+                <tr><td>12 cm</td><td>$24.000</td><td>$32.000</td></tr>
+                <tr><td>15 cm</td><td>$32.000</td><td>$43.000</td></tr>
+              </tbody>
+            </table>
+            <button type="button" class="btn btn-ghost btn-sm select-preset" data-preset="mascota-10">Cotizar mascota 10 cm</button>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card-top">
+              <div>
+                <span class="eyebrow">Modelado incluido · $9.000 por diseño</span>
+                <h3>Personas</h3>
+                <p class="price-highlight">10 cm pintada y barnizada · <strong>Desde $30.000</strong></p>
+              </div>
+              <img src="assets/catalogo/Retrato.png" alt="Referencia de busto personalizado en resina">
+            </div>
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>Medida</th>
+                  <th>Sin pintar</th>
+                  <th>Pintada + barniz</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>8 cm</td><td>$21.000</td><td>$27.000</td></tr>
+                <tr class="featured-row"><td>10 cm</td><td>$22.000</td><td>$30.000</td></tr>
+                <tr><td>12 cm</td><td>$27.000</td><td>$37.000</td></tr>
+                <tr><td>15 cm</td><td>$35.000</td><td>$48.000</td></tr>
+              </tbody>
+            </table>
+            <button type="button" class="btn btn-ghost btn-sm select-preset" data-preset="persona-10">Cotizar persona 10 cm</button>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          El modelado simple se cobra una sola vez por diseño: si pides una copia idéntica, se descuenta el modelado de esa copia. El precio varía según la complejidad del diseño y la pintura. Grupos, alto realismo y encargos técnicos se cotizan aparte.
+        </p>
+      </div>
+    </section>
+
+    <section id="trabajos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Acabados y trabajos del taller</span>
+          <h2>Dos terminaciones, la misma precisión 16K</h2>
+        </div>
+
+        <div class="finish-grid">
+          <article class="finish-card">
+            <img src="assets/catalogo/Mascota.png" alt="Acabado de resina en un solo tono sin pintar">
+            <div>
+              <span class="eyebrow">Mascota 10 cm · Desde $19.000</span>
+              <h3>Un solo tono</h3>
+              <p>La resina queda sin pintar. La luz y las sombras resaltan la textura del pelaje, las aristas y los rasgos finos de tu pieza.</p>
+            </div>
+          </article>
+          <article class="finish-card">
+            <img src="assets/catalogo/Color.png" alt="Acabado con pintura a pedido y barniz protector">
+            <div>
+              <span class="eyebrow">Mascota 10 cm · Desde $25.000</span>
+              <h3>Pintura y barniz</h3>
+              <p>Elegimos los colores contigo. El barniz ayuda a proteger la pintura de la humedad ambiental y facilita quitar el polvo.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-head">
+          <h3>Piezas impresas en nuestro taller</h3>
+          <a href="https://www.instagram.com/cotafina.3d/" target="_blank" rel="noopener">Ver más en @cotafina.3d →</a>
+        </div>
+
+        <div class="gallery-grid">
+          <figure><img src="assets/trabajos/01_Gatito.jpg" alt="Gatito impreso en resina"></figure>
+          <figure><img src="assets/trabajos/02_Cuatro_gatitos.jpg" alt="Serie de cuatro gatitos en resina"></figure>
+          <figure><img src="assets/trabajos/04_Patito.jpg" alt="Patito con audífonos en resina"></figure>
+          <figure><img src="assets/trabajos/06_Ajedrez.jpg" alt="Caballo de ajedrez impreso en resina"></figure>
+          <figure><img src="assets/trabajos/08_Escultura.jpg" alt="Escultura impresa en resina"></figure>
+          <figure><img src="assets/trabajos/10_Eevee.jpg" alt="Figura de Eevee impresa en resina"></figure>
+          <figure><img src="assets/trabajos/11_Umbreon.jpg" alt="Figura de Umbreon impresa en resina"></figure>
+          <figure><img src="assets/trabajos/12_Gengar.jpg" alt="Figura de Gengar impresa en resina"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-peach">Cómo funciona</span>
+          <h2>Simple, claro y con tu aprobación previa</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">Paso 01</span>
+            <h3>Mándanos tu idea o archivo</h3>
+            <p>Para una figura, envíanos fotos de frente y de perfil con buena luz. Para una pieza técnica o maqueta, comparte tu croquis o archivo 3D (.STL).</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Paso 02</span>
+            <h3>Confirmamos valor y diseño</h3>
+            <p>Te confirmamos el precio exacto y los plazos. Si hay que modelar, revisamos contigo el diseño digital antes de imprimir.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Paso 03</span>
+            <h3>Impresión y envío a todo Chile</h3>
+            <p>Con tu aprobación imprimimos en resina 16K, aplicamos el acabado elegido y coordinamos el despacho a tu comuna indicando por separado fabricación y transporte.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendar" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Agenda tu pedido</span>
+          <h2>Envía tu solicitud lista para confirmar</h2>
+          <p>Completa tus datos y se adjuntará automáticamente el detalle de tu cotización. Luego podrás enviarla directo por DM a <strong>@cotafina.3d</strong> o descargar tu comprobante.</p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="booking-form">
+            <div class="field-row two-col">
+              <div class="field-group">
+                <label class="field-label" for="bk-name">Tu nombre *</label>
+                <input type="text" id="bk-name" required maxlength="80" placeholder="Ej. Camila Rojas">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bk-contact">Tu Instagram o WhatsApp *</label>
+                <input type="text" id="bk-contact" required maxlength="80" placeholder="Ej. @camila.r o +56 9 ...">
+              </div>
+            </div>
+
+            <div class="field-row two-col">
+              <div class="field-group">
+                <label class="field-label" for="bk-comuna">Comuna y región (para cotizar envío) *</label>
+                <input type="text" id="bk-comuna" required maxlength="90" placeholder="Ej. Talca, Maule / Providencia, RM">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bk-date">Fecha ideal de entrega</label>
+                <input type="date" id="bk-date">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="bk-notes">Detalles, colores o referencias</label>
+              <textarea id="bk-notes" rows="3" maxlength="500" placeholder="Ej. Quiero mantener su collar verde, pose sentada, o adjunto fotos por DM."></textarea>
+            </div>
+
+            <div class="booking-actions">
+              <button type="submit" class="btn btn-primary" id="bk-submit-ig">Agendar y abrir DM en @cotafina.3d</button>
+              <button type="button" class="btn btn-ghost" id="bk-copy-only">Copiar resumen</button>
+              <button type="button" class="btn btn-ghost" id="bk-print">Imprimir / PDF</button>
+            </div>
+
+            <div class="booking-feedback" id="bk-feedback" hidden role="status">
+              <strong id="bk-code"></strong>
+              <p id="bk-feedback-text"></p>
+              <a class="btn btn-peach btn-sm" id="bk-ig-link" href="https://www.instagram.com/cotafina.3d/" target="_blank" rel="noopener">Abrir Instagram @cotafina.3d</a>
+            </div>
+          </form>
+
+          <aside class="booking-preview">
+            <span class="eyebrow">Vista previa del mensaje</span>
+            <pre id="bk-message-preview"></pre>
+            <div class="saved-orders" id="saved-orders" hidden>
+              <span class="eyebrow">Solicitudes guardadas en este equipo</span>
+              <ul id="saved-orders-list"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/CF_Color.svg" alt="" width="28" height="32">
+        <div>
+          <strong>Cota Fina</strong>
+          <p>Figuras desde tus fotos · Maquetas y prototipos · Envíos a todo Chile</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/cotafina.3d/" target="_blank" rel="noopener">@cotafina.3d</a>
+        <a href="#cotizador">Cotizador 3D</a>
+        <a href="#agendar">Agendar pedido</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <small>Valores referenciales en pesos chilenos (CLP) con IVA incluido. El despacho se cotiza aparte según el tamaño de la caja y tu comuna. Indicamos por separado el tiempo de fabricación y el de transporte.</small>
+    </div>
+  </footer>
+
+  <!-- DOCUMENTO IMPRIMIBLE / PDF -->
+  <section class="print-sheet" id="print-sheet" aria-hidden="true">
+    <div class="print-header">
+      <div class="brand">
+        <img src="assets/CF_Color.svg" alt="" width="34" height="39">
+        <span>Cota Fina</span>
+      </div>
+      <small id="print-meta"></small>
+    </div>
+    <h1>Solicitud de cotización y pedido</h1>
+    <pre id="print-body"></pre>
+    <p class="print-note">Valores referenciales en CLP con IVA incluido. El valor final, los plazos de fabricación y el envío se confirman al revisar tus fotos o archivo 3D en @cotafina.3d.</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
