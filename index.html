@@ -178,8 +178,18 @@
 
                 <div class="stl-preview-wrap" id="stl-loaded" hidden>
                   <div class="stl-canvas-box">
-                    <canvas id="stl-canvas" width="440" height="280" aria-label="Vista previa 3D del modelo"></canvas>
-                    <span class="canvas-tip">Arrastra para rotar el modelo</span>
+                    <div class="viewer-toolbar" role="toolbar" aria-label="Controles de vista 3D">
+                      <button type="button" class="v-btn active" data-vstyle="resina" title="Vista resina con realce de bordes">Resina</button>
+                      <button type="button" class="v-btn" data-vstyle="contraste" title="Vista alto contraste para mayor visibilidad">Alto contraste</button>
+                      <button type="button" class="v-btn" data-vstyle="malla" title="Vista de malla 3D">Malla</button>
+                      <button type="button" class="v-btn active" id="v-edges-btn" title="Resaltar aristas y detalles">Bordes</button>
+                      <span class="v-spacer"></span>
+                      <button type="button" class="v-btn v-icon" id="v-zoom-in" aria-label="Acercar">+</button>
+                      <button type="button" class="v-btn v-icon" id="v-zoom-out" aria-label="Alejar">−</button>
+                      <button type="button" class="v-btn" id="v-reset" title="Centrar vista">Centrar</button>
+                    </div>
+                    <canvas id="stl-canvas" width="560" height="320" aria-label="Vista previa 3D del modelo"></canvas>
+                    <span class="canvas-tip">Arrastra para rotar · Rueda para zoom</span>
                   </div>
                   <div class="stl-metrics">
                     <div class="stl-file-head">
