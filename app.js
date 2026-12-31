@@ -92,22 +92,31 @@
 
   const el = (id) => document.getElementById(id);
 
-  // --- Visor 3D Canvas sin dependencias externas ---
+  // --- Visor 3D Canvas de alto contraste con realce de aristas y 3 modos ---
   const viewer = {
-    rotX: -0.45,
+    rotX: -0.52,
     rotY: 0.65,
+    zoom: 1.08,
+    style: 'resina', // 'resina' | 'contraste' | 'malla'
+    showEdges: true,
     dragging: false,
     lastX: 0,
     lastY: 0,
     raf: null,
-    sampleTris: []
+    sampleTris: [],
+    creaseEdges: []
   };
 
   function prepareViewerTriangles(rawTriangles, center, radius) {
-    const maxTris = 2200;
+    const maxTris = 4200;
     const step = Math.max(1, Math.floor(rawTriangles.length / maxTris));
     const sampled = [];
     const invR = radius > 0 ? 1 / radius : 1;
+
+    // Mapa para detectar aristas pronunciadas (cambios de ángulo > 26°) y bordes libres
+    const edgeMap = new Map();
+    const qKey = (p) => `${Math.round(p[0] * 500)},${Math.round(p[1] * 500)},${Math.round(p[2] * 500)}`;
+
     for (let i = 0; i < rawTriangles.length; i += step) {
       const t = rawTriangles[i];
       const v0 = [(t[0] - center[0]) * invR, (t[1] - center[1]) * invR, (t[2] - center[2]) * invR];
@@ -115,33 +124,82 @@
       const v2 = [(t[6] - center[0]) * invR, (t[7] - center[1]) * invR, (t[8] - center[2]) * invR];
       const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
       const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
-      let nx = uy * vz - uz * vy;
-      let ny = uz * vx - ux * vz;
-      let nz = ux * vy - uy * vx;
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
       const nl = Math.hypot(nx, ny, nz) || 1;
-      sampled.push({ v0, v1, v2, n: [nx / nl, ny / nl, nz / nl] });
+      const n = [nx / nl, ny / nl, nz / nl];
+      sampled.push({ v0, v1, v2, n });
+
+      if (step === 1 && rawTriangles.length <= 12000) {
+        const pairs = [[v0, v1], [v1, v2], [v2, v0]];
+        for (let k = 0; k < 3; k++) {
+          const a = pairs[k][0], b = pairs[k][1];
+          const ka = qKey(a), kb = qKey(b);
+          const ek = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+          const prev = edgeMap.get(ek);
+          if (!prev) {
+            edgeMap.set(ek, { a, b, n1: n, n2: null });
+          } else if (!prev.n2) {
+            prev.n2 = n;
+          }
+        }
+      }
+    }
+
+    const creases = [];
+    if (edgeMap.size > 0) {
+      edgeMap.forEach((e) => {
+        if (!e.n2) {
+          creases.push([e.a, e.b]);
+        } else {
+          const dot = e.n1[0] * e.n2[0] + e.n1[1] * e.n2[1] + e.n1[2] * e.n2[2];
+          if (dot < 0.89) creases.push([e.a, e.b]); // arista marcada (> ~27°)
+        }
+      });
     }
     viewer.sampleTris = sampled;
+    viewer.creaseEdges = creases.slice(0, 3500);
+  }
+
+  function syncCanvasResolution(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const tw = Math.max(320, Math.round((rect.width || 560) * dpr));
+    const th = Math.max(240, Math.round((rect.height || 270) * dpr));
+    if (canvas.width !== tw || canvas.height !== th) {
+      canvas.width = tw;
+      canvas.height = th;
+    }
   }
 
   function renderViewer() {
     const canvas = el('stl-canvas');
     if (!canvas || !state.stl.mesh) return;
+    syncCanvasResolution(canvas);
     const ctx = canvas.getContext('2d');
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Subtle background radial glow
-    const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, w * 0.65);
-    grad.addColorStop(0, '#194654');
-    grad.addColorStop(1, '#102f38');
+    // Fondo de alto contraste tipo estudio CAD
+    const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, w * 0.04, w * 0.5, h * 0.5, w * 0.72);
+    if (viewer.style === 'contraste') {
+      grad.addColorStop(0, '#14252d');
+      grad.addColorStop(1, '#050b0e');
+    } else if (viewer.style === 'malla') {
+      grad.addColorStop(0, '#0d2630');
+      grad.addColorStop(1, '#051015');
+    } else {
+      grad.addColorStop(0, '#1b3b47');
+      grad.addColorStop(1, '#08151a');
+    }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
     const cosY = Math.cos(viewer.rotY), sinY = Math.sin(viewer.rotY);
     const cosX = Math.cos(viewer.rotX), sinX = Math.sin(viewer.rotX);
-    const scale = Math.min(w, h) * 0.39;
+    const scale = Math.min(w, h) * 0.42 * viewer.zoom;
     const cx = w * 0.5;
     const cy = h * 0.52;
 
@@ -150,9 +208,29 @@
       const z1 = -v[0] * sinY + v[2] * cosY;
       const y2 = v[1] * cosX - z1 * sinX;
       const z2 = v[1] * sinX + z1 * cosX;
-      const persp = 3.2 / (3.2 - z2 * 0.55);
+      const persp = 3.6 / (3.6 - z2 * 0.65);
       return [cx + x1 * scale * persp, cy - y2 * scale * persp, z2];
     };
+
+    // Grilla sutil de plataforma de impresión para referencia espacial
+    ctx.save();
+    ctx.strokeStyle = 'rgba(235, 176, 138, 0.14)';
+    ctx.lineWidth = Math.max(1, w / 560);
+    const gridY = -0.82;
+    for (let g = -1; g <= 1.001; g += 0.5) {
+      const a = proj([g, gridY, -1]);
+      const b = proj([g, gridY, 1]);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      const c = proj([-1, gridY, g]);
+      const d = proj([1, gridY, g]);
+      ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Vectores de iluminación de estudio (clave + relleno + contra)
+    const L1 = [0.55, 0.68, 0.48];
+    const L2 = [-0.65, -0.25, 0.72];
+    const H1 = [0.33, 0.41, 0.85]; // half-vector especular
 
     const drawList = [];
     for (let i = 0; i < viewer.sampleTris.length; i++) {
@@ -160,34 +238,90 @@
       const p0 = proj(tri.v0);
       const p1 = proj(tri.v1);
       const p2 = proj(tri.v2);
+
+      // Rotar normal a espacio de cámara
       const n1x = tri.n[0] * cosY + tri.n[2] * sinY;
       const n1z = -tri.n[0] * sinY + tri.n[2] * cosY;
       const n2y = tri.n[1] * cosX - n1z * sinX;
       const n2z = tri.n[1] * sinX + n1z * cosX;
-      const light = Math.max(0.22, Math.min(1, 0.45 + n1x * 0.35 + n2y * 0.45 + n2z * 0.35));
+
+      // Iluminación de doble cara (evita caras negras si un STL tiene normales invertidas)
+      const flip = n2z < 0 ? -1 : 1;
+      const nx = n1x * flip, ny = n2y * flip, nz = n2z * flip;
+
+      const diff1 = Math.max(0, nx * L1[0] + ny * L1[1] + nz * L1[2]);
+      const diff2 = Math.max(0, nx * L2[0] + ny * L2[1] + nz * L2[2]);
+      const spec = Math.pow(Math.max(0, nx * H1[0] + ny * H1[1] + nz * H1[2]), 18);
+      const rim = Math.pow(1 - Math.max(0, Math.min(1, nz)), 2.4);
+
       drawList.push({
         p0, p1, p2,
         z: (p0[2] + p1[2] + p2[2]) / 3,
-        light
+        diff1, diff2, spec, rim
       });
     }
 
     drawList.sort((a, b) => a.z - b.z);
+
+    const lw = Math.max(0.75, w / 650);
     for (let i = 0; i < drawList.length; i++) {
       const d = drawList[i];
-      const r = Math.round(215 * d + 34);
-      const g = Math.round(182 * d + 54);
-      const b = Math.round(154 * d + 62);
       ctx.beginPath();
       ctx.moveTo(d.p0[0], d.p0[1]);
       ctx.lineTo(d.p1[0], d.p1[1]);
       ctx.lineTo(d.p2[0], d.p2[1]);
       ctx.closePath();
-      ctx.fillStyle = `rgb(${Math.min(249, r)},${Math.min(242, g)},${Math.min(232, b)})`;
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(16, 47, 56, 0.14)';
-      ctx.lineWidth = 0.5;
+
+      if (viewer.style === 'malla') {
+        ctx.fillStyle = `rgba(16, 47, 56, ${0.35 + d.diff1 * 0.25})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(242, 190, 157, ${0.42 + d.diff1 * 0.45})`;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+      } else if (viewer.style === 'contraste') {
+        // Modo alto contraste: marfil/durazno brillante con relieve marcado y contorno nítido
+        const lum = 0.22 + d.diff1 * 0.68 + d.diff2 * 0.14;
+        const r = Math.min(255, Math.round(252 * lum + d.spec * 95 + d.rim * 55));
+        const g = Math.min(250, Math.round(196 * lum + d.spec * 85 + d.rim * 35));
+        const b = Math.min(242, Math.round(154 * lum + d.spec * 80 + d.rim * 18));
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fill();
+        if (viewer.showEdges) {
+          ctx.strokeStyle = 'rgba(12, 28, 34, 0.34)';
+          ctx.lineWidth = lw * 0.7;
+          ctx.stroke();
+        }
+      } else {
+        // Modo Resina 16K: gris perla brillante (como resina real) + brillo especular + rim cálido
+        const base = 0.26 + d.diff1 * 0.64 + d.diff2 * 0.16;
+        const r = Math.min(255, Math.round(198 * base + d.spec * 95 + d.rim * 68));
+        const g = Math.min(255, Math.round(212 * base + d.spec * 95 + d.rim * 42));
+        const b = Math.min(255, Math.round(220 * base + d.spec * 95 + d.rim * 24));
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fill();
+        if (viewer.showEdges && viewer.creaseEdges.length === 0) {
+          ctx.strokeStyle = 'rgba(12, 34, 42, 0.26)';
+          ctx.lineWidth = lw * 0.65;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Resaltador dedicado de aristas pronunciadas / detalles geométricos
+    if (viewer.showEdges && viewer.style !== 'malla' && viewer.creaseEdges.length > 0) {
+      ctx.save();
+      ctx.strokeStyle = viewer.style === 'contraste' ? 'rgba(9, 22, 28, 0.78)' : 'rgba(235, 176, 138, 0.72)';
+      ctx.lineWidth = Math.max(1.1, w / 460);
+      ctx.beginPath();
+      for (let i = 0; i < viewer.creaseEdges.length; i++) {
+        const edge = viewer.creaseEdges[i];
+        const a = proj(edge[0]);
+        const b = proj(edge[1]);
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+      }
       ctx.stroke();
+      ctx.restore();
     }
   }
 
@@ -712,7 +846,7 @@
     if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
   });
 
-  // Drag rotation on 3D canvas
+  // Drag rotation & zoom on 3D canvas
   const canvas = el('stl-canvas');
   canvas.addEventListener('pointerdown', (e) => {
     viewer.dragging = true;
@@ -723,12 +857,46 @@
   canvas.addEventListener('pointermove', (e) => {
     if (!viewer.dragging) return;
     viewer.rotY += (e.clientX - viewer.lastX) * 0.012;
-    viewer.rotX = Math.max(-1.4, Math.min(1.4, viewer.rotX + (e.clientY - viewer.lastY) * 0.012));
+    viewer.rotX = Math.max(-1.45, Math.min(1.45, viewer.rotX + (e.clientY - viewer.lastY) * 0.012));
     viewer.lastX = e.clientX;
     viewer.lastY = e.clientY;
     renderViewer();
   });
   canvas.addEventListener('pointerup', () => { viewer.dragging = false; });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.91;
+    viewer.zoom = Math.max(0.55, Math.min(2.4, viewer.zoom * factor));
+    renderViewer();
+  }, { passive: false });
+
+  // Viewer toolbar controls
+  document.querySelectorAll('[data-vstyle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      viewer.style = btn.dataset.vstyle;
+      document.querySelectorAll('[data-vstyle]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderViewer();
+    });
+  });
+  el('v-edges-btn').addEventListener('click', (e) => {
+    viewer.showEdges = !viewer.showEdges;
+    e.currentTarget.classList.toggle('active', viewer.showEdges);
+    renderViewer();
+  });
+  el('v-zoom-in').addEventListener('click', () => {
+    viewer.zoom = Math.min(2.4, viewer.zoom * 1.16);
+    renderViewer();
+  });
+  el('v-zoom-out').addEventListener('click', () => {
+    viewer.zoom = Math.max(0.55, viewer.zoom / 1.16);
+    renderViewer();
+  });
+  el('v-reset').addEventListener('click', () => {
+    viewer.rotX = -0.52;
+    viewer.rotY = 0.65;
+    viewer.zoom = 1.08;
+    renderViewer();
+  });
 
   el('stl-scale').addEventListener('input', (e) => {
     state.stl.scale = Number(e.target.value);
